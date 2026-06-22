@@ -1,0 +1,38 @@
+.word-highlighter {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--color-text);
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 20px 22px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* Preserva espacios múltiples, tabs y saltos de línea/párrafos tal como
+     fueron escritos por el usuario, sin necesidad de <br/> manuales. */
+  white-space: pre-wrap;
+}
+
+.word-highlighter__punct {
+  color: var(--color-text-secondary);
+}
+
+.word-highlighter__word {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 1px 2px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.word-highlighter__word:hover {
+  background-color: var(--color-border);
+}
+
+.word-highlighter__word--read {
+  color: var(--color-highlight-read);
+}
+
+.word-highlighter__word--current {
+  background-color: var(--color-highlight-current-bg);
+  color: var(--color-highlight-current-text);
+  font-weight: 600;
+}

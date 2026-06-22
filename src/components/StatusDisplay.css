@@ -1,0 +1,45 @@
+.status-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.status-display__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.status-display--reading .status-display__dot {
+  background-color: var(--color-highlight-current-bg);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.status-display--paused .status-display__dot {
+  background-color: #d4a017;
+}
+
+.status-display--finished .status-display__dot {
+  background-color: #2e9e5b;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.3);
+  }
+}
