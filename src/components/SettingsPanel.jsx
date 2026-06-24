@@ -14,6 +14,7 @@ const PAUSE_OPTIONS = [
   { value: '2', label: '2 segundos' },
   { value: '3', label: '3 segundos' },
   { value: '5', label: '5 segundos' },
+  {value: '10', label: '10 segundos' },
 ];
 
 const WORDS_PER_SENTENCE_OPTIONS = [5, 10, 15, 20, 30];

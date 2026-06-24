@@ -3,11 +3,7 @@ import WordHighlighter from './WordHighlighter';
 import { STATUS } from '../hooks/useDictation';
 import './TextEditor.css';
 
-/**
- * Shows either a plain editable textarea (when idle, so the user can freely type/paste)
- * or the token-based highlighted view (while reading/paused/finished, so words are
- * clickable, punctuation is shown distinctly, and original formatting is preserved).
- */
+
 function TextEditor({
   text,
   onTextChange,

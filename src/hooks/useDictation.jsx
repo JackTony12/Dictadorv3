@@ -183,20 +183,20 @@ export default function useDictation(text, settings) {
             totalRepeats === Infinity
               ? true
               : repeatCountRef.current < totalRepeats;
+          const pauseMs = settingsRef.current.pauseBetweenSentences * 1000;
 
-          if (shouldRepeat) {
-            pauseTimeoutRef.current = setTimeout(() => {
-              if (!isCancelledRef.current) speakOnce();
-            }, 150);
-          } else {
-            const pauseMs = settingsRef.current.pauseBetweenSentences * 1000;
-            if (pauseMs > 0) {
-              pauseTimeoutRef.current = setTimeout(resolve, pauseMs);
-            } else {
-              resolve();
-            }
-          }
-        };
+        if (shouldRepeat) {
+    pauseTimeoutRef.current = setTimeout(() => {
+      if (!isCancelledRef.current) speakOnce();
+    }, pauseMs);
+  } else {
+    if (pauseMs > 0) {
+      pauseTimeoutRef.current = setTimeout(resolve, pauseMs);
+    } else {
+      resolve();
+    }
+  }
+};
 
         utterance.onerror = () => {
           resolve();
