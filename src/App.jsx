@@ -6,6 +6,7 @@ import ThemeToggle from './components/ThemeToggle';
 import StatusDisplay from './components/StatusDisplay';
 import useDictation from './hooks/useDictation';
 import { countWords, limitToWordCount } from './utils/textTokenizer';
+import ImageUploader from './components/ImageUploader';
 import './App.css';
 
 const MAX_WORDS = 1000;
@@ -126,9 +127,19 @@ export default function App() {
             onRestart={dictation.restart}
           />
 
-          <SettingsPanel settings={settings} onChange={setSettings} onRateChange={handleRateChange} />
+            <SettingsPanel settings={settings} onChange={setSettings} onRateChange={handleRateChange} />
+            <ImageUploader
+              disabled={dictation.status === 'reading'}
+              onTextExtracted={(extractedText) => {
+              const combined = text.trim()
+                ? `${text.trim()}\n\n${extractedText}`
+                : extractedText;
+              handleTextChange(combined);
+            }}
+            />
         </aside>
       </main>
+      <div><a style={{color:'gray'}} href="https://www.antonyleonel.com" target="_blank" rel="noopener noreferrer">AntonyLeonel.com</a></div>
     </div>
   );
 }
